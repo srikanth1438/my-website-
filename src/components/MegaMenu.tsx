@@ -285,7 +285,7 @@ export function MegaMenu({ activeTab }: MegaMenuProps) {
 
   if (!menuData) return null;
 
-  const currentContent = hoveredSection 
+  const currentContent = hoveredSection && menuData.sectionContent[hoveredSection]
     ? menuData.sectionContent[hoveredSection] 
     : menuData.defaultContent;
 
