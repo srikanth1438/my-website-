@@ -194,20 +194,18 @@ const megaMenuData: { [key: string]: MenuContent } = {
     }
   },
   about: {
-    tagline: "Our Story",
-    subtitle: "Three decades of innovation and excellence",
+    tagline: "People. Passion. Perfection.",
+    subtitle: "Welcome to Cybage, a global leader in Digital Product Engineering Services. Join us in redefining success and excellence in the ever-evolving world of technology.",
     sections: [
       { id: 'company', title: 'Company Overview', description: 'Our mission and values' },
-      { id: 'leadership', title: 'Leadership Team', description: 'Meet our executives' },
-      { id: 'culture', title: 'Company Culture', description: 'Our work environment' },
-      { id: 'awards', title: 'Awards & Recognition', description: 'Industry acknowledgments' },
-      { id: 'locations', title: 'Global Presence', description: 'Worldwide offices' },
+      { id: 'newsroom', title: 'Newsroom', description: 'Latest news and updates' },
+      { id: 'resource', title: 'Resource Center', description: 'Knowledge and insights' },
     ],
     defaultContent: {
-      title: "30 Years of Excellence",
-      description: "Building lasting relationships through innovation, quality, and unwavering commitment to client success.",
-      quote: "Excellence is not a skill, it's an attitude.",
-      author: "Cybage Leadership"
+      title: "Resource Center",
+      description: "Moving our best ideas forward.",
+      quote: "Unlock a wealth of knowledge at Cybage's Resource Center! Dive into our collection of insightful Case Studies, White Papers, and Success Stories.",
+      author: "Knowledge Team"
     },
     sectionContent: {
       company: {
@@ -216,29 +214,17 @@ const megaMenuData: { [key: string]: MenuContent } = {
         quote: "Innovation through collaboration.",
         author: "Founding Vision"
       },
-      leadership: {
-        title: "Leadership Excellence",
-        description: "Our experienced leadership team brings decades of industry expertise and visionary thinking to every project.",
-        quote: "Leading by example, inspiring through action.",
-        author: "Executive Team"
+      newsroom: {
+        title: "Newsroom",
+        description: "Stay updated with the latest news, announcements, and insights from Cybage's journey of innovation.",
+        quote: "Sharing our story, one milestone at a time.",
+        author: "Communications Team"
       },
-      culture: {
-        title: "Company Culture",
-        description: "A culture of innovation, collaboration, and continuous learning that empowers our team to deliver exceptional results.",
-        quote: "Culture eats strategy for breakfast.",
-        author: "HR Excellence Team"
-      },
-      awards: {
-        title: "Awards & Recognition",
-        description: "Recognized globally for our innovation, quality, and commitment to excellence in technology solutions.",
-        quote: "Recognition fuels our passion for excellence.",
-        author: "Achievement Team"
-      },
-      locations: {
-        title: "Global Reach",
-        description: "With offices across multiple continents, we bring local expertise with global capabilities to serve our clients.",
-        quote: "Thinking globally, acting locally.",
-        author: "Global Operations"
+      resource: {
+        title: "Resource Center",
+        description: "Access blogs, white papers, success stories, and industry insights that showcase our expertise and thought leadership.",
+        quote: "Knowledge is power when shared.",
+        author: "Content Strategy Team"
       }
     }
   },
@@ -329,7 +315,6 @@ export function MegaMenu({ activeTab }: MegaMenuProps) {
                       : 'hover:bg-mega-menu-hover'
                   }`}
                   onMouseEnter={() => setHoveredSection(section.id)}
-                  onMouseLeave={() => setHoveredSection(null)}
                 >
                   <div className="flex items-center justify-between">
                     <div>
