@@ -17,10 +17,13 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
+    /* Professional Blue Color Scheme */
+    --primary: 213 94% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 213 94% 35%;
+    
+    /* Enterprise Gray Palette */
+    --secondary: 210 11% 96%;
     --secondary-foreground: 222.2 47.4% 11.2%;
 
     --muted: 210 40% 96.1%;
@@ -29,12 +32,25 @@ All colors MUST be HSL.
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
 
+    /* Navigation Specific Colors */
+    --nav-background: 0 0% 100%;
+    --nav-foreground: 222.2 84% 4.9%;
+    --nav-hover: 213 20% 97%;
+    --nav-border: 220 13% 91%;
+    
+    /* Mega Menu Colors */
+    --mega-menu-background: 0 0% 100%;
+    --mega-menu-panel: 213 94% 45%;
+    --mega-menu-panel-foreground: 0 0% 100%;
+    --mega-menu-hover: 213 20% 97%;
+    --mega-menu-border: 220 13% 91%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 213 94% 45%;
 
     --radius: 0.5rem;
 

@@ -1,0 +1,106 @@
+import React, { useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { MegaMenu } from './MegaMenu';
+
+interface NavigationProps {
+  className?: string;
+}
+
+const navigationTabs = [
+  {
+    id: 'services',
+    label: 'Services',
+    hasDropdown: true,
+  },
+  {
+    id: 'industries',
+    label: 'Industries',
+    hasDropdown: true,
+  },
+  {
+    id: 'solutions',
+    label: 'Solutions',
+    hasDropdown: true,
+  },
+  {
+    id: 'about',
+    label: 'About Us',
+    hasDropdown: true,
+  },
+  {
+    id: 'careers',
+    label: 'Careers',
+    hasDropdown: true,
+  },
+];
+
+export function Navigation({ className }: NavigationProps) {
+  const [activeTab, setActiveTab] = useState<string | null>(null);
+
+  const handleTabHover = (tabId: string) => {
+    setActiveTab(tabId);
+  };
+
+  const handleTabLeave = () => {
+    setActiveTab(null);
+  };
+
+  return (
+    <nav className={`relative bg-nav border-b border-nav-border ${className}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <div className="flex items-center">
+              <div className="text-2xl font-bold text-primary">
+                CYBAGE
+              </div>
+              <div className="ml-2 text-sm text-primary font-medium">
+                30 YEARS
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="hidden md:block">
+            <div className="ml-10 flex items-baseline space-x-8">
+              {navigationTabs.map((tab) => (
+                <div
+                  key={tab.id}
+                  className="relative"
+                  onMouseEnter={() => handleTabHover(tab.id)}
+                  onMouseLeave={handleTabLeave}
+                >
+                  <button className="nav-link group flex items-center px-3 py-2 text-sm font-medium text-nav-foreground hover:bg-nav-hover hover:text-primary transition-all duration-200 rounded-md">
+                    {tab.label}
+                    {tab.hasDropdown && (
+                      <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 group-hover:rotate-180" />
+                    )}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="hidden md:block">
+            <button className="bg-primary hover:bg-primary-dark text-primary-foreground px-6 py-2 rounded-md text-sm font-medium transition-colors duration-200">
+              Let's Talk
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mega Menu */}
+      {activeTab && (
+        <div
+          className="absolute top-full left-0 w-full z-50"
+          onMouseEnter={() => setActiveTab(activeTab)}
+          onMouseLeave={handleTabLeave}
+        >
+          <MegaMenu activeTab={activeTab} />
+        </div>
+      )}
+    </nav>
+  );
+}
