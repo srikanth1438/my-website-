@@ -36,13 +36,34 @@ const navigationTabs = [
 
 export function Navigation({ className }: NavigationProps) {
   const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [isHovering, setIsHovering] = useState(false);
 
   const handleTabHover = (tabId: string) => {
     setActiveTab(tabId);
+    setIsHovering(true);
   };
 
   const handleTabLeave = () => {
-    setActiveTab(null);
+    setIsHovering(false);
+    // Add 300ms delay before hiding
+    setTimeout(() => {
+      if (!isHovering) {
+        setActiveTab(null);
+      }
+    }, 300);
+  };
+
+  const handleMenuEnter = () => {
+    setIsHovering(true);
+  };
+
+  const handleMenuLeave = () => {
+    setIsHovering(false);
+    setTimeout(() => {
+      if (!isHovering) {
+        setActiveTab(null);
+      }
+    }, 300);
   };
 
   return (
@@ -94,9 +115,9 @@ export function Navigation({ className }: NavigationProps) {
       {/* Mega Menu */}
       {activeTab && (
         <div
-          className="absolute top-full left-0 w-full z-50"
-          onMouseEnter={() => setActiveTab(activeTab)}
-          onMouseLeave={handleTabLeave}
+          className="absolute top-full left-0 w-full z-50 animate-fade-in"
+          onMouseEnter={handleMenuEnter}
+          onMouseLeave={handleMenuLeave}
         >
           <MegaMenu activeTab={activeTab} />
         </div>
