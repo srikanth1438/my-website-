@@ -20,6 +20,7 @@ interface MenuContent {
     description: string;
     quote?: string;
     author?: string;
+    sections?: Array<{ title: string; description: string }>;
   };
   sectionContent: {
     [key: string]: {
@@ -27,6 +28,7 @@ interface MenuContent {
       description: string;
       quote?: string;
       author?: string;
+      sections?: Array<{ title: string; description: string }>;
     };
   };
 }
@@ -222,9 +224,15 @@ const megaMenuData: { [key: string]: MenuContent } = {
       },
       resource: {
         title: "Resource Center",
-        description: "Access blogs, white papers, success stories, and industry insights that showcase our expertise and thought leadership.",
+        description: "Access our comprehensive collection of resources including insightful case studies, white papers, success stories, and industry publications.",
         quote: "Knowledge is power when shared.",
-        author: "Content Strategy Team"
+        author: "Content Strategy Team",
+        sections: [
+          { title: "Blogs", description: "Latest insights and thought leadership" },
+          { title: "White Papers", description: "In-depth industry analysis" },
+          { title: "Success Stories", description: "Client success case studies" },
+          { title: "Cybage Times", description: "Company newsletter and updates" }
+        ]
       }
     }
   },
@@ -349,6 +357,22 @@ export function MegaMenu({ activeTab }: MegaMenuProps) {
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 {currentContent.description}
               </p>
+              
+              {/* Resource Center Sections */}
+              {currentContent.sections && (
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  {currentContent.sections.map((section, index) => (
+                    <div key={index} className="flex items-center space-x-3">
+                      <ArrowRight className="h-4 w-4 text-primary flex-shrink-0" />
+                      <div>
+                        <h5 className="font-medium text-nav-foreground">{section.title}</h5>
+                        <p className="text-sm text-muted-foreground">{section.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              
               {currentContent.quote && (
                 <blockquote className="border-l-4 border-primary pl-4 italic">
                   <p className="text-nav-foreground font-medium mb-2">
