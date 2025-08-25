@@ -73,12 +73,11 @@ export function Navigation({ className }: NavigationProps) {
           {/* Logo */}
           <div className="flex-shrink-0">
             <div className="flex items-center">
-              <div className="text-2xl font-bold text-primary">
-                CYBAGE
-              </div>
-              <div className="ml-2 text-sm text-primary font-medium">
-                30 YEARS
-              </div>
+              <img 
+                src="/lovable-uploads/6ff523b0-c598-4e31-a954-79314250349a.png" 
+                alt="Alphaleo" 
+                className="h-8 w-auto"
+              />
             </div>
           </div>
 
