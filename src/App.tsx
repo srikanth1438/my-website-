@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import ContactPopup from "./components/contactpopup";
 
 const queryClient = new QueryClient();
 
@@ -15,10 +16,12 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          {/* Home Page */}
           <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                    {/* Catch-all NotFound Page */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <ContactPopup />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

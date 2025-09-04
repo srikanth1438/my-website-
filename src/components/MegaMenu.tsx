@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from "react-router-dom"; // ✅ Add Link
 
 interface MegaMenuProps {
   activeTab: string;
@@ -16,224 +17,168 @@ interface MenuContent {
   subtitle: string;
   sections: MenuSection[];
   defaultContent: {
-    title: string;
-    description: string;
-    quote?: string;
-    author?: string;
-    sections?: Array<{ title: string; description: string }>;
+    title:string;
+    description:string;
+    sections?: Array<{ title: string, description: string}>;
   };
   sectionContent: {
     [key: string]: {
-      title: string;
-      description: string;
-      quote?: string;
-      author?: string;
-      sections?: Array<{ title: string; description: string }>;
+      title:string;
+      description:string;
+      sections?: Array<{ title: string, description: string}>;
     };
   };
 }
 
 const megaMenuData: { [key: string]: MenuContent } = {
   services: {
-    tagline: "Excellence in Every Service",
-    subtitle: "Comprehensive technology solutions tailored to your business needs",
+    tagline: "Engineered for Your Success",
+    subtitle: "At Alphaleo, we combine advanced technology with a deep understanding of your business to deliver solutions that drive measurable impact. Powered by our proprietary Vision Bench AI platform and cutting-edge R&D in AI-driven application development, our services are meticulously crafted to optimize your operations, enhance customer engagement, and accelerate growth. Discover how our technical expertise transforms your vision into reality.",
     sections: [
-      { id: 'consulting', title: 'Technology Consulting', description: 'Strategic guidance for digital transformation' },
-      { id: 'development', title: 'Custom Development', description: 'Tailored software solutions' },
-      { id: 'cloud', title: 'Cloud Services', description: 'Scalable cloud infrastructure' },
-      { id: 'qa', title: 'Quality Assurance', description: 'Comprehensive testing services' },
-      { id: 'maintenance', title: 'Support & Maintenance', description: '24/7 technical support' },
+      { id: 'CRM', title: 'CRM Applications'},
+      { id: 'Data', title: 'Data and AI'},
+      { id: 'Integration', title: 'Enterprise Integration'},
+      { id: 'Digital', title: 'Digital'},
+      {id: 'Martech', title: 'Martech Applications'},
     ],
     defaultContent: {
-      title: "Technology Excellence",
-      description: "We deliver cutting-edge technology solutions that drive business growth and innovation across all industries.",
-      quote: "Transforming businesses through innovative technology solutions.",
-      author: "Service Excellence Team"
+      title:"CRM Application",
+      description:"A Customer Relationship Management (CRM) application is a centralized platform that helps businesses manage interactions with customers, streamline operations, and improve service delivery. It enables tracking of leads, sales, support tickets, and client communications while offering data-driven insights for better decision-making. Modern CRM applications integrate automation, analytics, and collaboration tools to enhance efficiency and customer satisfaction.",
+      sections:[
+        { title: "Salesforce", description:"Unlock the full potential of your CRM with tailored implementations, automation, and advanced analytics.We specialize in Salesforce customization, integrating powerful automation and analytics to optimize sales cycles, enhance customer service, and boost revenue through data-driven insights tailored to your business." },
+        { title: "Docusign", description:"Streamline contract management with secure, efficient e-signature solutions that ensure compliance and speed.DocuSign simplifies your agreement processes with secure, user-friendly e-signatures. Our team integrates DocuSign seamlessly into your workflows, reducing turnaround times and ensuring regulatory compliance." },
+        { title:"Hubspot and Zoho", description:"Drive growth with intuitive, scalable platforms for marketing, sales, and customer service automation.HubSpot and Zoho empower businesses with flexible, cost-effective tools. We customize these platforms to align with your goals, enabling seamless lead nurturing, sales automation, and exceptional customer experiences." },
+      ]
     },
     sectionContent: {
-      consulting: {
-        title: "Strategic Technology Consulting",
-        description: "Navigate digital transformation with expert guidance and strategic planning tailored to your business objectives.",
-        quote: "Strategic thinking meets technological innovation.",
-        author: "Consulting Team"
+      Data: {
+        title:"Data and AI",
+        description:"Harness big data and streamline development with Databricks and JFrog. We implement unified data lakes and CI/CD pipelines, enabling secure, automated software delivery with 99.9% uptime. Our advanced analytics and MLOps frameworks deliver actionable insights, empowering you to make data-driven decisions and reduce time-to-market by 25%.",
+        sections:[ { title:"Databricks", description:"Unify data analytics and AI to drive actionable insights and innovation.Databricks provides a powerful platform for big data and AI. Our experts implement and optimize Databricks to process complex datasets, build machine learning models, and deliver transformative insights for your business." }, 
+          { title:"Jfrog", description:"Optimize software delivery with secure, scalable DevOps tools.JFrog enhances your DevOps pipeline with secure artifact management and automated workflows. We integrate JFrog to ensure compliance, accelerate deployments, and deliver high-quality software efficiently." } ]
       },
-      development: {
-        title: "Custom Software Development",
-        description: "Build scalable, secure, and innovative software solutions using cutting-edge technologies and best practices.",
-        quote: "Crafting code that powers business success.",
-        author: "Development Team"
+      Integration: {
+        title:" Enterprise Integration",
+        description:"Build a resilient, interconnected IT ecosystem with MuleSoft, Celigo, and SnapLogic. Our AI-powered iPaaS solutions enable real-time API connectivity and data synchronization across cloud and on-premises systems, reducing integration costs by 20% and enhancing operational agility for seamless scalability.",
+        sections:[ { title:"Mulessoft", description:"Enable real-time connectivity across applications, data, and APIs.MuleSoft’s Anypoint Platform powers our integration solutions, connecting cloud and on-premises systems for seamless data exchange. We design tailored integrations to enhance operational efficiency and agility." }, 
+          { title:"Celigo", description:"Automate business processes with intelligent, cloud-native integration.Celigo’s iPaaS simplifies complex integrations with intuitive automation. We customize Celigo to streamline your workflows, ensuring efficient data synchronization and process optimization." }, 
+          { title:"Snaplogic", description:"Accelerate integration with fast, scalable, AI-powered solutions.SnapLogic’s AI-driven platform enables rapid, reliable integration. Our team leverages SnapLogic to connect your systems, ensuring scalable data flows and supporting your transformation goals." } ]
       },
-      cloud: {
-        title: "Cloud Infrastructure Services",
-        description: "Migrate, optimize, and manage your cloud infrastructure with industry-leading practices and security measures.",
-        quote: "Your journey to the cloud, simplified.",
-        author: "Cloud Specialists"
+      Digital: {
+        title:"Digital",
+        description:"Deliver immersive, customer-centric experiences with Salesforce Commerce Cloud and HCL VoltMX. We develop responsive, low-code applications with omnichannel personalization and predictive analytics, driving up to 40% higher conversion rates and fostering brand loyalty through tailored digital journeys.",
+        sections:[ { title:"HCL Software", description:"Create consistent, multi-channel applications with low-code development.HCL VoltMX enables rapid development of cross-platform applications. Our team delivers intuitive, high-quality experiences across web, mobile, and wearables, ensuring consistency and engagement." }, 
+          { title:"Commercetools", description:"Flexible, cloud-native e-commerce solutions.Commercetools’ cloud-native platform powers our scalable e-commerce solutions, delivering personalized, seamless online shopping experiences." }, 
+          { title:"BigCommerce", description:"Scalable e-commerce platforms for growing businesses.BigCommerce supports our e-commerce solutions, offering scalable platforms that drive sales and customer loyalty for growing businesses." }]
       },
-      qa: {
-        title: "Quality Assurance Excellence",
-        description: "Ensure software quality with comprehensive testing strategies, automation, and continuous quality improvement.",
-        quote: "Quality is not an act, it's a habit.",
-        author: "QA Excellence Team"
+      Martech: {
+        title:"Martech Applications",
+        description:"Maximize marketing ROI with Salesforce Marketing Cloud and HCL Unica. Our solutions leverage AI-driven segmentation, omnichannel automation, and real-time campaign tracking to deliver hyper-personalized content, increasing engagement rates by 35% and optimizing marketing spend for measurable results.",
+        sections:[ { title:"Salesforce Marketing Cloud", description:"Execute personalized, omnichannel marketing campaigns.Salesforce Marketing Cloud enables dynamic, data-driven campaigns across email, social, and mobile. We optimize its features to deliver personalized content and automate customer journeys for superior results." }, 
+          { title:"HCL Unica", description:"Optimize marketing performance with precision campaign tools.HCL Unica provides advanced marketing automation. Our experts customize Unica to deliver targeted campaigns, optimize spend, and drive measurable outcomes for your marketing initiatives." } ]
       },
-      maintenance: {
-        title: "Support & Maintenance",
-        description: "Keep your systems running smoothly with proactive monitoring, updates, and 24/7 technical support.",
-        quote: "Always there when you need us most.",
-        author: "Support Team"
-      }
     }
   },
   industries: {
-    tagline: "Where Tradition Meets Tomorrow",
+    tagline: "Government and Public Sector",
     subtitle: "Steer through the ever-changing landscape with our industry expertise",
     sections: [
-      { id: 'media', title: 'Media & Advertising', description: 'Digital marketing solutions' },
-      { id: 'software', title: 'Software & Hi-Tech', description: 'Technology innovation' },
-      { id: 'travel', title: 'Travel & Hospitality', description: 'Customer experience solutions' },
-      { id: 'retail', title: 'Retail', description: 'E-commerce and retail tech' },
-      { id: 'logistics', title: 'Supply Chain & Logistics', description: 'Operational efficiency' },
-      { id: 'healthcare', title: 'Healthcare & Life Sciences', description: 'Digital health solutions' },
-      { id: 'fintech', title: 'FinTech', description: 'Financial technology innovation' },
+      { id: 'Government', title: 'Government and Public Sector'},
+      { id: 'Communication', title: 'Communication'},
+      { id: 'Retail', title: 'Retail'},
+      { id: 'Manufacturing', title: 'Manufacturing'},
+      { id: 'Travel', title: 'Travel and Hospitatality'},    
+      { id: 'Heavy', title: 'Heavy Engineering and Construction'},
+      { id: 'Financial', title: 'Financial Services and Insurance'},
     ],
-    defaultContent: {
-      title: "Industry Leadership",
-      description: "We are unwavering in our pursuit of delivering consistently exceptional results for our customers, building trust, and nurturing enduring relationships.",
-      quote: "Consistent Delivery Experience",
-      author: "Industry Experts"
+    defaultContent:{
+      title:"Government and Public Sector",
+      description:"CRM solutions for the government and public sector help streamline citizen services, manage inquiries, and improve communication across departments. They enable efficient case management, data-driven decision-making, and transparency in service delivery. By leveraging CRM, public organizations can enhance responsiveness, build trust, and deliver better experiences to citizens.",
+      sections:[ { title:"Transport", description:"Optimize transportation networks with smart, data-driven solutions.Our transportation solutions leverage IoT, analytics, and automation to enhance traffic management, optimize logistics, and improve passenger experiences, creating reliable, sustainable networks." }, 
+        { title:"Aged Care", description:"Enhance care delivery with digital platforms for better outcomes.We provide digital solutions that streamline care coordination, patient monitoring, and compliance in aged care, empowering providers to deliver compassionate, high-quality care." }, 
+        { title:"Citizen Servies", description:"Simplify access to public services with intuitive digital portals.Our citizen service platforms offer user-friendly, secure interfaces, ensuring seamless access to government services while maintaining data privacy and operational efficiency." } ]
     },
     sectionContent: {
-      media: {
-        title: "Media & Advertising Excellence",
-        description: "Transform your digital presence with innovative media solutions and data-driven advertising strategies.",
-        quote: "Creating engaging experiences in the digital age.",
-        author: "Media Solutions Team"
+      Communication: {
+        title:"Communication",
+        description:"CRM solutions for communication focus on improving interactions between businesses and their customers through multiple channels, including email, chat, social media, and calls. They help track conversations, ensure timely responses, and maintain a consistent brand voice. Effective communication CRM tools enhance customer satisfaction, loyalty, and engagement.",
+        sections:[ { title:"Telecommunication", description:"Modernize infrastructure with 5G-ready, automated solutions.We help telecom providers adopt 5G-ready solutions and automate operations, delivering faster, more reliable services and personalized customer experiences in a competitive market." }, 
+          { title:"B2B", description:"Strengthen partnerships with robust CRM and analytics solutions.Our B2B solutions enhance partner relationships with advanced CRM, real-time analytics, and streamlined supply chains, fostering collaboration and driving mutual growth." },
+        {title:"B2C", description:"Deliver personalized customer experiences through omnichannel platforms.We create engaging B2C experiences with omnichannel platforms, leveraging analytics to deliver tailored content and build lasting customer loyalty."}]
       },
-      software: {
-        title: "Software & Hi-Tech Innovation",
-        description: "Drive technological advancement with cutting-edge software development and high-tech solutions.",
-        quote: "Innovation is our DNA.",
-        author: "Technology Leaders"
+      Retail: {
+        title:"Retail",
+        description:"CRM solutions for retail help businesses manage customer relationships, track purchase behaviors, and deliver personalized shopping experiences. They enable targeted marketing, loyalty programs, and real-time insights into sales performance. By leveraging CRM, retailers can enhance customer engagement, increase retention, and drive revenue growth.",
+        sections:[ { title:"Luxury Online and Retail", description:"Create premium, personalized shopping experiences.We deliver luxury retail solutions with personalized e-commerce platforms and in-store innovations, ensuring memorable, high-value experiences that elevate brand loyalty." } ]
       },
-      travel: {
-        title: "Travel & Hospitality Solutions",
-        description: "Enhance customer experiences with personalized travel solutions and hospitality management systems.",
-        quote: "Making every journey memorable.",
-        author: "Travel Tech Experts"
+      Manufacturing: {
+        title:"Manufacturing",
+        description:"CRM solutions for manufacturing streamline operations by managing customer orders, tracking product lifecycle, and maintaining strong client relationships. They provide insights into sales trends, after-sales support, and supply chain interactions. By integrating CRM, manufacturers can enhance efficiency, improve customer satisfaction, and foster long-term partnerships.",
+        sections:[ { title:"Factory and Custom Builds", description:"Build smart factories with IoT and automation.We enable smart factories with IoT, automation, and real-time analytics, optimizing production, minimizing downtime, and ensuring high-quality custom builds." }, 
+          { title:"Distributors", description:"Streamline supply chains with integrated solutions.Our distributor solutions enhance supply chain visibility and efficiency, leveraging data-driven insights and automation to optimize logistics and inventory management." } ]
       },
-      retail: {
-        title: "Retail Transformation",
-        description: "Revolutionize retail experiences with omnichannel solutions and advanced e-commerce platforms.",
-        quote: "Retail reimagined for the digital age.",
-        author: "Retail Innovation Team"
+      Travel: {
+        title:"Travel and Hospitality",
+        description:"CRM solutions for travel and hospitality help businesses deliver personalized guest experiences, manage bookings, and track customer preferences. They enable targeted marketing campaigns, loyalty programs, and efficient service management. By leveraging CRM, travel and hospitality providers can enhance guest satisfaction, increase repeat visits, and build long-lasting customer relationships.",
+        sections:[ { title:"Tourist", description:"Enhance community travel with seamless booking and updates.Our travel solutions simplify booking, offer personalized itineraries, and provide real-time updates, ensuring seamless, enjoyable experiences for community travelers." }, 
+          { title:"Hospitalit", description:"Transform gym and health services with integrated platforms.We deliver solutions for gyms and health services, streamlining booking, membership management, and wellness tracking to enhance guest experiences and operational efficiency." } ]
       },
-      logistics: {
-        title: "Supply Chain Excellence",
-        description: "Optimize operations with intelligent logistics solutions and supply chain management systems.",
-        quote: "Efficiency in every mile.",
-        author: "Logistics Specialists"
+      Heavy: {
+        title:"Heavy Engineering and Construction",
+        description:"CRM solutions for heavy engineering and construction help organizations manage client projects, track contracts, and maintain strong stakeholder relationships. They enable efficient project planning, resource allocation, and communication with clients and partners. By integrating CRM, construction and engineering firms can improve project delivery, enhance client satisfaction, and drive business growth.",
+        sections:[ { title:"Supply Chain", description:"Optimize projects with AI and computer vision.We integrate AI, computer vision, and predictive analytics into L&T projects, enhancing planning, improving safety, and reducing costs with data-driven decision-making." } ]
       },
-      healthcare: {
-        title: "Healthcare Innovation",
-        description: "Advance healthcare delivery with secure, compliant, and innovative digital health solutions.",
-        quote: "Technology healing the world.",
-        author: "Healthcare IT Team"
+      Financial:{
+        title:"Financial Services and Insurance",
+        description:"CRM solutions for financial services and insurance help organizations manage client portfolios, track interactions, and offer personalized financial advice. They streamline processes such as policy management, claims handling, and lead tracking while ensuring compliance with regulatory standards. By leveraging CRM, firms can enhance customer trust, improve retention, and deliver more tailored financial solutions.",
+        sections:[ { title:"Bussiness Blueprint", description:"Design scalable strategies for operational success.We create future-ready business blueprints that align technology with strategic goals, optimizing operations, ensuring compliance, and enhancing customer experiences."} ]
       },
-      fintech: {
-        title: "Financial Technology",
-        description: "Secure, scalable, and innovative financial solutions that meet regulatory requirements and drive growth.",
-        quote: "Building the future of finance.",
-        author: "FinTech Specialists"
-      }
     }
   },
   solutions: {
-    tagline: "Solutions That Scale",
+    tagline: "Solutions and Accelerators",
     subtitle: "Comprehensive solutions designed for enterprise growth",
     sections: [
-      { id: 'enterprise', title: 'Enterprise Solutions', description: 'Large-scale system integration' },
-      { id: 'mobile', title: 'Mobile Applications', description: 'Cross-platform mobile development' },
-      { id: 'analytics', title: 'Data Analytics', description: 'Business intelligence solutions' },
-      { id: 'security', title: 'Cybersecurity', description: 'Comprehensive security solutions' },
-      { id: 'automation', title: 'Process Automation', description: 'Workflow optimization' },
+      { id: 'Print', title: 'Print Media', description: 'Large-scale system integration' },
+      { id: 'Education', title: ' Education', description: 'Cross-platform mobile development' },
+      { id: 'Pharma', title: 'Pharma Sales Accelerator', description: 'Business intelligence solutions' },
     ],
     defaultContent: {
-      title: "Scalable Solutions",
-      description: "Comprehensive solutions that grow with your business, ensuring long-term success and adaptability.",
-      quote: "Solutions designed for tomorrow's challenges.",
-      author: "Solutions Architecture Team"
+      title: "Print Media",
+      description: "CRM solutions for print media help organizations manage subscriptions, advertiser relationships, and reader engagement. They enable targeted marketing campaigns, track content performance, and streamline customer support. By leveraging CRM, print media companies can enhance audience loyalty, optimize revenue streams, and deliver personalized experiences.",
     },
     sectionContent: {
-      enterprise: {
-        title: "Enterprise-Grade Solutions",
-        description: "Robust, scalable solutions designed for large organizations with complex requirements and high-volume operations.",
-        quote: "Enterprise strength, startup agility.",
-        author: "Enterprise Solutions Team"
+      Education: {
+        title: "Education",
+        description: "CRM solutions for education help institutions manage student admissions, track academic progress, and maintain communication with students, parents, and alumni. They enable personalized learning experiences, streamline administrative processes, and enhance engagement across all stakeholders. By leveraging CRM, educational organizations can improve student satisfaction, retention, and institutional growth.",
       },
-      mobile: {
-        title: "Mobile-First Applications",
-        description: "Native and cross-platform mobile applications that deliver exceptional user experiences across all devices.",
-        quote: "Mobile experiences that matter.",
-        author: "Mobile Development Team"
-      },
-      analytics: {
-        title: "Data-Driven Insights",
-        description: "Transform your data into actionable insights with advanced analytics, machine learning, and business intelligence.",
-        quote: "Data is the new oil, insights are the refined fuel.",
-        author: "Analytics Team"
-      },
-      security: {
-        title: "Cybersecurity Excellence",
-        description: "Protect your digital assets with comprehensive security solutions, threat detection, and compliance management.",
-        quote: "Security is not a product, but a process.",
-        author: "Security Specialists"
-      },
-      automation: {
-        title: "Intelligent Automation",
-        description: "Streamline operations with intelligent process automation, reducing costs and improving efficiency.",
-        quote: "Automation amplifies human potential.",
-        author: "Automation Experts"
+      Pharma: {
+        title: "Pharma Sales Accelerator",
+        description: "Pharma Sales Accelerator CRM solutions empower pharmaceutical sales teams to optimize their outreach, track physician interactions, and manage prescriptions effectively. They provide real-time analytics, route planning, and personalized communication tools to enhance productivity and close deals faster. By leveraging this solution, pharma companies can boost sales performance, improve customer engagement, and drive revenue growth.",
       }
     }
   },
   about: {
-    tagline: "People. Passion. Perfection.",
+    tagline: "Company Overview",
     subtitle: "Welcome to Cybage, a global leader in Digital Product Engineering Services. Join us in redefining success and excellence in the ever-evolving world of technology.",
     sections: [
-      { id: 'company', title: 'Company Overview', description: 'Our mission and values' },
-      { id: 'newsroom', title: 'Newsroom', description: 'Latest news and updates' },
-      { id: 'resource', title: 'Resource Center', description: 'Knowledge and insights' },
+      { id: 'Leadership', title: 'Leadership', description: 'Our mission and values' },
+      { id: 'Diversity', title: 'Diversity and Inclusion', description: 'Latest news and updates' },
+      { id: 'Industry', title: 'Industry Advisors', description: 'Knowledge and insights' },
     ],
     defaultContent: {
-      title: "Resource Center",
-      description: "Moving our best ideas forward.",
-      quote: "Unlock a wealth of knowledge at Cybage's Resource Center! Dive into our collection of insightful Case Studies, White Papers, and Success Stories.",
-      author: "Knowledge Team"
+      title: "Leadership",
+      description: "CRM solutions for leadership focus on empowering executives and managers with data-driven insights to make strategic decisions. They provide visibility into team performance, customer interactions, and organizational trends, enabling informed planning and efficient resource allocation. By leveraging CRM, leaders can drive growth, foster collaboration, and enhance overall organizational effectiveness.",
     },
     sectionContent: {
-      company: {
-        title: "Company Overview",
-        description: "Founded on principles of innovation and excellence, we've grown from a small startup to a global technology leader.",
-        quote: "Innovation through collaboration.",
-        author: "Founding Vision"
+      Diversity: {
+        title: "Diversity and Inclusion",
+        description: "CRM solutions for diversity and inclusion help organizations track initiatives, manage employee engagement, and ensure equitable practices across all teams. They provide insights into workforce demographics, monitor progress on inclusion programs, and support fair communication and opportunities. By leveraging CRM, businesses can foster a more inclusive culture, improve collaboration, and enhance employee satisfaction.",
       },
-      newsroom: {
-        title: "Newsroom",
-        description: "Stay updated with the latest news, announcements, and insights from Cybage's journey of innovation.",
-        quote: "Sharing our story, one milestone at a time.",
-        author: "Communications Team"
+      Industry: {
+        title: "Industry Advisory",
+        description: "CRM solutions for industry advisory help organizations provide clients with expert guidance by tracking industry trends, client interactions, and strategic insights. They enable advisors to deliver personalized recommendations, manage relationships efficiently, and make data-driven decisions. By leveraging CRM, advisory firms can strengthen client trust, enhance service quality, and drive business growth.",
       },
-      resource: {
-        title: "Resource Center",
-        description: "Access our comprehensive collection of resources including insightful case studies, white papers, success stories, and industry publications.",
-        quote: "Knowledge is power when shared.",
-        author: "Content Strategy Team",
-        sections: [
-          { title: "Blogs", description: "Latest insights and thought leadership" },
-          { title: "White Papers", description: "In-depth industry analysis" },
-          { title: "Success Stories", description: "Client success case studies" },
-          { title: "Cybage Times", description: "Company newsletter and updates" }
-        ]
-      }
     }
   },
   careers: {
@@ -244,44 +189,32 @@ const megaMenuData: { [key: string]: MenuContent } = {
       { id: 'benefits', title: 'Benefits & Perks', description: 'Comprehensive benefits package' },
       { id: 'development', title: 'Career Development', description: 'Growth and learning opportunities' },
       { id: 'intern', title: 'Internship Program', description: 'Start your tech career' },
-      { id: 'life', title: 'Life at Cybage', description: 'Employee experiences' },
+      { id: 'life', title: 'Life at Alphaleo', description: 'Employee experiences' },
     ],
     defaultContent: {
       title: "Your Career Awaits",
-      description: "Join a team of passionate professionals dedicated to innovation, growth, and making a meaningful impact.",
-      quote: "Where talent meets opportunity.",
-      author: "Talent Acquisition Team"
+      description: "CRM solutions for career development help organizations and educational institutions manage recruitment, employee growth, and skill tracking. They enable personalized career guidance, track progress, and streamline onboarding and mentorship programs. By leveraging CRM, businesses can attract talent, nurture potential, and ensure meaningful career growth for individuals.",
     },
     sectionContent: {
       opportunities: {
         title: "Current Opportunities",
-        description: "Explore exciting career opportunities across technology, consulting, and innovation roles worldwide.",
-        quote: "Your next adventure starts here.",
-        author: "Recruitment Team"
+        description: "CRM solutions for current opportunities help organizations track job openings, project bids, and business prospects in real time. They enable efficient management of applications, client engagements, and follow-ups, ensuring no opportunity is missed. By leveraging CRM, businesses can streamline processes, prioritize leads, and maximize growth potential.",
       },
       benefits: {
         title: "Benefits & Perks",
-        description: "Comprehensive benefits package including health insurance, flexible work arrangements, and professional development.",
-        quote: "Investing in our people's success.",
-        author: "People Operations"
+        description: "CRM solutions for benefits and perks help organizations manage employee rewards, incentives, and wellness programs efficiently. They enable tracking of entitlements, streamline communication, and ensure employees are aware of and can access their benefits. By leveraging CRM, businesses can enhance employee satisfaction, retention, and overall workplace engagement.",
       },
       development: {
         title: "Career Development",
-        description: "Continuous learning opportunities, mentorship programs, and clear career progression paths for all employees.",
-        quote: "Growing together, succeeding together.",
-        author: "Learning & Development"
+        description: "CRM solutions for career development help organizations track employee growth, skills, and training opportunities. They enable personalized learning paths, mentorship programs, and performance tracking to support professional advancement. By leveraging CRM, businesses can nurture talent, enhance employee engagement, and build a strong, future-ready workforce.",
       },
       intern: {
         title: "Internship Program",
-        description: "Hands-on experience with real projects, mentorship from industry experts, and potential for full-time opportunities.",
-        quote: "Nurturing tomorrow's tech leaders.",
-        author: "Campus Relations"
+        description: "CRM solutions for internship programs help organizations manage candidate applications, onboarding, and mentorship processes. They enable tracking of intern progress, performance evaluations, and feedback, ensuring a structured and rewarding experience. By leveraging CRM, businesses can attract top talent, streamline program management, and nurture the next generation of professionals.",
       },
       life: {
-        title: "Life at Cybage",
-        description: "A vibrant workplace culture that celebrates diversity, innovation, and work-life balance.",
-        quote: "More than work, it's a way of life.",
-        author: "Employee Experience Team"
+        title: "Life at Alphaleo",
+        description: "CRM insights for “Life at Alphaleo” showcase the company’s culture, values, and employee experiences. They help track engagement, celebrate achievements, and communicate initiatives that foster collaboration and innovation. By leveraging CRM, Alphaleo can strengthen internal connections, enhance employee satisfaction, and create a vibrant workplace environment.",
       }
     }
   }
@@ -289,20 +222,32 @@ const megaMenuData: { [key: string]: MenuContent } = {
 
 export function MegaMenu({ activeTab }: MegaMenuProps) {
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
-  const menuData = megaMenuData[activeTab];
+  const [hoveredSubSection, setHoveredSubSection] = useState<string | null>(null);
 
+  const menuData = megaMenuData[activeTab];
   if (!menuData) return null;
 
-  const currentContent = hoveredSection && menuData.sectionContent[hoveredSection]
-    ? menuData.sectionContent[hoveredSection] 
-    : menuData.defaultContent;
+  const currentContent =
+    hoveredSection && menuData.sectionContent[hoveredSection]
+      ? menuData.sectionContent[hoveredSection]
+      : menuData.defaultContent;
+
+  const activeContent =
+    hoveredSubSection && currentContent.sections?.find(s => s.title === hoveredSubSection)
+      ? {
+          title: hoveredSubSection,
+          description:
+            currentContent.sections.find(s => s.title === hoveredSubSection)?.description ||
+            "",
+        }
+      : currentContent;
 
   return (
     <div className="bg-mega-menu border-t border-mega-menu-border shadow-lg animate-slide-down">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-12 min-h-[400px]">
           {/* Left Column - Tagline Panel */}
-          <div className="col-span-3 bg-mega-menu-panel text-mega-menu-panel-foreground p-8 flex flex-col justify-center">
+          <div className="col-span-3 bg-purple-800 text-white p-8 flex flex-col justify-center">
             <h3 className="text-2xl font-bold mb-4 leading-tight">
               {menuData.tagline}
             </h3>
@@ -349,46 +294,64 @@ export function MegaMenu({ activeTab }: MegaMenuProps) {
           </div>
 
           {/* Right Column - Dynamic Content */}
-          <div className="col-span-5 p-8 flex flex-col justify-center">
-            <div className="animate-content-fade">
-              <h4 className="text-xl font-semibold text-nav-foreground mb-4">
-                {currentContent.title}
-              </h4>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {currentContent.description}
-              </p>
-              
-              {/* Resource Center Sections */}
-              {currentContent.sections && (
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  {currentContent.sections.map((section, index) => (
-                    <div key={index} className="flex items-center space-x-3">
-                      <ArrowRight className="h-4 w-4 text-primary flex-shrink-0" />
-                      <div>
-                        <h5 className="font-medium text-nav-foreground">{section.title}</h5>
-                        <p className="text-sm text-muted-foreground">{section.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-              
-              {currentContent.quote && (
-                <blockquote className="border-l-4 border-primary pl-4 italic">
-                  <p className="text-nav-foreground font-medium mb-2">
-                    "{currentContent.quote}"
-                  </p>
-                  {currentContent.author && (
-                    <cite className="text-sm text-muted-foreground">
-                      — {currentContent.author}
-                    </cite>
-                  )}
-                </blockquote>
-              )}
+<div className="col-span-5 p-8 flex flex-col justify-start">
+  {/* ✅ Fixed height with scroll to avoid shaking */}
+  <div className="h-[500px] overflow-y-auto pr-2">
+    <div className="animate-content-fade">
+      {/* Always show the main section title/description */}
+      <h4 className="text-xl font-semibold text-nav-foreground mb-4">
+        {currentContent.title}
+      </h4>
+      <p className="text-muted-foreground mb-6 leading-relaxed">
+        {currentContent.description}
+      </p>
+
+      {/* Subheadings (hover to show highlight only) */}
+      {currentContent.sections && (
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          {currentContent.sections.map((section, index) => (
+            <div
+              key={index}
+              className={`w-full flex items-center justify-between cursor-pointer rounded-md px-3 py-2 transition-colors duration-200 ${
+                hoveredSubSection === section.title
+                  ? "bg-blue-500 text-white"
+                  : "bg-transparent text-gray-800"
+              }`}
+              onMouseEnter={() => setHoveredSubSection(section.title)}
+              onMouseLeave={() => setHoveredSubSection(null)}
+            >
+              <span className="text-sm font-medium flex-1">{section.title}</span>
+              <ArrowRight
+                className={`h-4 w-4 flex-shrink-0 ml-2 transition-transform duration-200 ${
+                  hoveredSubSection === section.title
+                    ? "text-white translate-x-0.5"
+                    : "text-primary"
+                }`}
+              />
             </div>
-          </div>
+          ))}
         </div>
+      )}
+
+      {/* ✅ Show hovered subsection details below without replacing the main description */}
+      {hoveredSubSection && (
+        <div className="mt-4 p-4 border rounded-md bg-gray-50">
+          <h5 className="text-sm font-semibold mb-2">{hoveredSubSection}</h5>
+          <p className="text-sm text-muted-foreground">
+            {
+              currentContent.sections?.find(
+                (s) => s.title === hoveredSubSection
+              )?.description
+            }
+          </p>
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+</div>
       </div>
     </div>
   );
 }
+
